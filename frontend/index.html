@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Aquaponics AI System</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-modal">
+            <div class="auth-header">
+                <h2>Smart Aquaponics</h2>
+                <p class="auth-subtitle">AI-Powered Ecosystem Control System</p>
+            </div>
+            <div class="auth-tabs">
+                <button id="login-tab" class="tab-btn active">Login</button>
+                <button id="signup-tab" class="tab-btn">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="your@email.com" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required minlength="6" autocomplete="current-password" />
+                </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="remember-checkbox" />
+                    <span>Remember me for 30 days</span>
+                </label>
+                <button type="submit" class="btn btn-auth">Log In</button>
+            </form>
+
+            <form id="signup-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="your@email.com" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password" />
+                </div>
+                <div class="password-hint">Password must be at least 6 characters</div>
+                <button type="submit" class="btn btn-auth">Create Account</button>
+            </form>
+
+            <p id="auth-message" class="auth-message"></p>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Aquaponics AI</h2>
+                <p class="sidebar-subtitle">v1.0</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="#" data-section="dashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" href="#health-section" data-section="health">
+                    <span class="icon">⚡</span>
+                    <span>System Health</span>
+                </a>
+                <a class="nav-item" href="#monitor-section" data-section="monitor">
+                    <span class="icon">💧</span>
+                    <span>Water Quality</span>
+                </a>
+                <a class="nav-item" href="#predict-section" data-section="predict">
+                    <span class="icon">🤖</span>
+                    <span>AI Predictions</span>
+                </a>
+                <a class="nav-item" href="#upload-section" data-section="upload">
+                    <span class="icon">📁</span>
+                    <span>Upload Data</span>
+                </a>
+                <a class="nav-item" href="#alerts-section" data-section="alerts">
+                    <span class="icon">⚠️</span>
+                    <span>Alerts</span>
+                </a>
+                <a class="nav-item" href="#analytics-section" data-section="analytics">
+                    <span class="icon">📈</span>
+                    <span>Advanced Analytics</span>
+                </a>
+                <a class="nav-item" href="#edge-section" data-section="edge">
+                    <span class="icon">🧠</span>
+                    <span>Edge AI</span>
+                </a>
+                <a class="nav-item" href="#control-section" data-section="control">
+                    <span class="icon">🎛️</span>
+                    <span>Control Panel</span>
+                </a>
+                <a class="nav-item" href="#settings-section" data-section="settings">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a class="nav-item" href="#history-section" data-section="history">
+                    <span class="icon">📋</span>
+                    <span>History</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn-sidebar" class="btn-logout hidden">Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-brand">
+                    <h1>Smart Aquaponics AI System</h1>
+                    <p class="status-indicator">
+                        <span class="status-dot"></span>
+                        System: <span id="system-status">Online</span>
+                    </p>
+                </div>
+                <div class="header-user">
+                    <div id="user-welcome" class="user-greeting hidden">
+                        <span class="greeting-text">Welcome, <strong id="user-name"></strong></span>
+                    </div>
+                    <button id="logout-btn-header" class="btn-logout hidden">Sign Out</button>
+                </div>
+            </header>
+
+            <div id="alert-box" class="alert-box hidden"></div>
+            <div id="spinner" class="spinner hidden">
+                <div class="spinner-circle"></div>
+            </div>
+
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard-section" class="content-section">
+                <h2>System Overview</h2>
+                <div class="cards-section">
+                    <div class="card">
+                        <div class="card-icon">🌡️</div>
+                        <div class="card-content">
+                            <p class="card-label">Temperature</p>
+                            <p class="card-value" id="card-temp">--°C</p>
+                            <p class="card-status" id="card-temp-status">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🧪</div>
+                        <div class="card-content">
+                            <p class="card-label">pH Level</p>
+                            <p class="card-value" id="card-ph">--</p>
+                            <p class="card-status" id="card-ph-status">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">💨</div>
+                        <div class="card-content">
+                            <p class="card-label">Dissolved O₂</p>
+                            <p class="card-value" id="card-oxygen">-- mg/L</p>
+                            <p class="card-status" id="card-oxygen-status">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">☠️</div>
+                        <div class="card-content">
+                            <p class="card-label">Ammonia</p>
+                            <p class="card-value" id="card-ammonia">-- ppm</p>
+                            <p class="card-status" id="card-ammonia-status">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🌱</div>
+                        <div class="card-content">
+                            <p class="card-label">Nitrate</p>
+                            <p class="card-value" id="card-nitrate">-- ppm</p>
+                            <p class="card-status" id="card-nitrate-status">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🐟</div>
+                        <div class="card-content">
+                            <p class="card-label">Fish Health</p>
+                            <p class="card-value" id="card-fish">Healthy</p>
+                            <p class="card-status" id="card-fish-status">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">🌿</div>
+                        <div class="card-content">
+                            <p class="card-label">Plant Growth</p>
+                            <p class="card-value" id="card-plant">Optimal</p>
+                            <p class="card-status" id="card-plant-status">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon">💧</div>
+                        <div class="card-content">
+                            <p class="card-label">Water Quality</p>
+                            <p class="card-value" id="card-quality">Good</p>
+                            <p class="card-status" id="card-quality-status">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="health-grid" style="margin-top: 1rem;">
+                    <div class="health-card"><div class="health-icon">🔌</div><div class="health-content"><h3>Temperature Sensor</h3><p id="sensor-temp" class="health-value">Active</p><p class="health-desc">Real-time</p></div></div>
+                    <div class="health-card"><div class="health-icon">🧪</div><div class="health-content"><h3>pH Sensor</h3><p id="sensor-ph" class="health-value">Active</p><p class="health-desc">Real-time</p></div></div>
+                    <div class="health-card"><div class="health-icon">💨</div><div class="health-content"><h3>Oxygen Sensor</h3><p id="sensor-oxygen" class="health-value">Active</p><p class="health-desc">Real-time</p></div></div>
+                    <div class="health-card"><div class="health-icon">⚗️</div><div class="health-content"><h3>Ammonia Sensor</h3><p id="sensor-ammonia" class="health-value">Active</p><p class="health-desc">Real-time</p></div></div>
+                    <div class="health-card"><div class="health-icon">🌱</div><div class="health-content"><h3>Nitrate Sensor</h3><p id="sensor-nitrate" class="health-value">Active</p><p class="health-desc">Real-time</p></div></div>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="critical-btn" class="btn btn-danger">Simulate Critical Condition</button>
+                    <button id="reset-btn" class="btn btn-secondary">Reset System</button>
+                    <button id="export-btn" class="btn btn-primary">Export Report</button>
+                </div>
+            </section>
+
+            <!-- SYSTEM HEALTH SECTION -->
+            <section id="health-section" class="content-section hidden">
+                <h2>System Health & Analytics</h2>
+                <div class="health-grid">
+                    <div class="health-card">
+                        <div class="health-icon">⚡</div>
+                        <div class="health-content">
+                            <h3>System Uptime</h3>
+                            <p class="health-value" id="uptime-value">0h 0m</p>
+                            <p class="health-desc">Running time since login</p>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="health-icon">🔄</div>
+                        <div class="health-content">
+                            <h3>Total Predictions</h3>
+                            <p class="health-value" id="predictions-value">0</p>
+                            <p class="health-desc">Since boot</p>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="health-icon">🎯</div>
+                        <div class="health-content">
+                            <h3>Accuracy Rate</h3>
+                            <p class="health-value" id="accuracy-value">--</p>
+                            <p class="health-desc">Aggregate estimate</p>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="health-icon">⚠️</div>
+                        <div class="health-content">
+                            <h3>Active Alerts</h3>
+                            <p class="health-value" id="alerts-value">0</p>
+                            <p class="health-desc">Need review</p>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="health-icon">🔧</div>
+                        <div class="health-content">
+                            <h3>Maintenance</h3>
+                            <p class="health-value" id="maintenance-value">0</p>
+                            <p class="health-desc">Tasks executed</p>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="health-icon">💰</div>
+                        <div class="health-content">
+                            <h3>Cost Savings</h3>
+                            <p class="health-value" id="savings-value">$0</p>
+                            <p class="health-desc">Projected</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-section">
+                    <h3>Performance Analytics</h3>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>Parameter Correlations</h4>
+                            <canvas id="correlationChart"></canvas>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Alert Frequency</h4>
+                            <canvas id="alertChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ADVANCED ANALYTICS SECTION -->
+            <section id="analytics-section" class="content-section hidden">
+                <h2>Advanced Analytics</h2>
+                <p class="section-note">Last 50 readings with correlation and future trend (hybrid AI + rule-based insights).</p>
+                <div class="chart-panel">
+                    <h3>Temperature / pH / Oxygen / Nutrient Trends</h3>
+                    <canvas id="trend50Chart" style="max-height: 320px; min-height: 320px;"></canvas>
+                </div>
+                <div class="chart-panel">
+                    <h3>Ammonia vs Fish Health Correlation</h3>
+                    <canvas id="ammoniaFishChart" style="max-height: 320px; min-height: 320px;"></canvas>
+                </div>
+                <div class="chart-panel">
+                    <h3>Predicted Ammonia Next 5 Steps</h3>
+                    <canvas id="forecastChart" style="max-height: 320px; min-height: 320px;"></canvas>
+                </div>
+            </section>
+
+            <!-- EDGE AI SECTION -->
+            <section id="edge-section" class="content-section hidden">
+                <h2>Edge AI Status</h2>
+                <div class="health-grid">
+                    <div class="health-card"><div class="health-icon">🖥️</div><div class="health-content"><h3>Edge Device</h3><p id="edge-status" class="health-value">Running</p><p class="health-desc">Local inference active</p></div></div>
+                    <div class="health-card"><div class="health-icon">⏱️</div><div class="health-content"><h3>Latency</h3><p id="edge-latency" class="health-value">38 ms</p><p class="health-desc">Per inference</p></div></div>
+                    <div class="health-card"><div class="health-icon">📦</div><div class="health-content"><h3>Model Size</h3><p id="edge-model-size" class="health-value">2.8 MB</p><p class="health-desc">Quantized 8-bit</p></div></div>
+                    <div class="health-card"><div class="health-icon">🧠</div><div class="health-content"><h3>Hybrid Logic</h3><p id="edge-hybrid" class="health-value">ML + Rules</p><p class="health-desc">Safety fallback enabled</p></div></div>
+                </div>
+            </section>
+
+            <!-- CONTROL PANEL SECTION -->
+            <section id="control-section" class="content-section hidden">
+                <h2>Interactive Control Panel</h2>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Problem Simulation</h3>
+                        <div class="setting-item"><button id="btn-increase-ammonia" class="btn btn-danger">Increase Ammonia</button></div>
+                        <div class="setting-item"><button id="btn-drop-oxygen" class="btn btn-warning">Drop Oxygen</button></div>
+                        <div class="setting-item"><button id="btn-reset-system" class="btn btn-secondary">Reset System</button></div>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Actuator Controls</h3>
+                        <div class="setting-item"><button id="btn-aeration" class="btn btn-primary">Increase Aeration</button></div>
+                        <div class="setting-item"><button id="btn-add-nutrients" class="btn btn-primary">Add Nutrients</button></div>
+                        <div class="setting-item"><button id="btn-water-pump" class="btn btn-secondary">Water Pump ON</button></div>
+                        <div class="setting-item"><button id="export-csv-btn" class="btn btn-primary">Export CSV Data</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WATER QUALITY SECTION -->
+            <section id="monitor-section" class="content-section hidden">
+                <h2>Water Quality Analytics</h2>
+                <div class="charts-container">
+                    <div class="chart-panel">
+                        <h3>Temperature Trend</h3>
+                        <canvas id="tempChart" style="max-height: 300px; min-height: 300px;"></canvas>
+                    </div>
+                    <div class="chart-panel">
+                        <h3>pH Level Trend</h3>
+                        <canvas id="phChart" style="max-height: 300px; min-height: 300px;"></canvas>
+                    </div>
+                    <div class="chart-panel">
+                        <h3>Dissolved Oxygen Trend</h3>
+                        <canvas id="oxygenChart" style="max-height: 300px; min-height: 300px;"></canvas>
+                    </div>
+                    <div class="chart-panel">
+                        <h3>Nutrient Levels</h3>
+                        <canvas id="nutrientChart" style="max-height: 300px; min-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREDICTION SECTION -->
+            <section id="predict-section" class="content-section hidden">
+                <h2>AI Prediction Engine</h2>
+                <div class="predict-container">
+                    <div class="predict-input-panel">
+                        <h3>Input Sensor Data</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label>Temperature (°C)</label>
+                                <input type="number" id="input-temp" step="0.1" value="26" />
+                                <input type="range" id="slider-temp" min="15" max="35" step="0.1" value="26" />
+                            </div>
+                            <div class="input-group">
+                                <label>pH Level</label>
+                                <input type="number" id="input-ph" step="0.1" value="7.0" />
+                                <input type="range" id="slider-ph" min="5" max="8.5" step="0.1" value="7.0" />
+                            </div>
+                            <div class="input-group">
+                                <label>Dissolved O₂ (mg/L)</label>
+                                <input type="number" id="input-oxygen" step="0.1" value="7.5" />
+                                <input type="range" id="slider-oxygen" min="2" max="12" step="0.1" value="7.5" />
+                            </div>
+                            <div class="input-group">
+                                <label>Ammonia (ppm)</label>
+                                <input type="number" id="input-ammonia" step="0.1" value="0.5" />
+                                <input type="range" id="slider-ammonia" min="0" max="5" step="0.1" value="0.5" />
+                            </div>
+                            <div class="input-group">
+                                <label>Nitrate (ppm)</label>
+                                <input type="number" id="input-nitrate" step="1" value="80" />
+                                <input type="range" id="slider-nitrate" min="0" max="200" step="1" value="80" />
+                            </div>
+                        </div>
+                        <button id="predict-btn" class="btn btn-primary">Run AI Prediction</button>
+                    </div>
+
+                    <div class="predict-output-panel">
+                        <h3>AI Prediction Results</h3>
+                        <div id="pred-result" class="result-box hidden">
+                            <div class="result-item">
+                                <span class="result-label">Water Quality</span>
+                                <span class="result-value" id="pred-quality">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Fish Health</span>
+                                <span class="result-value" id="pred-fish">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Plant Growth</span>
+                                <span class="result-value" id="pred-plant">--</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Confidence</span>
+                                <span class="result-value" id="pred-confidence">--%</span>
+                            </div>
+                            <div class="result-recommendation">
+                                <strong>Recommendation:</strong>
+                                <p id="pred-recommendation">--</p>
+                            </div>
+                            <div class="result-suggestion">
+                                <strong>System Suggestion:</strong>
+                                <p id="pred-suggestion">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UPLOAD SECTION -->
+            <section id="upload-section" class="content-section hidden">
+                <h2>Batch Data Upload</h2>
+                <div class="upload-panel">
+                    <h3>Upload CSV File</h3>
+                    <div class="upload-box">
+                        <input type="file" id="file-upload" accept=".csv" />
+                        <p class="upload-hint">CSV format: temperature, ph, oxygen, ammonia, nitrate</p>
+                        <p id="file-name" class="file-name"></p>
+                    </div>
+                    <button id="upload-btn" class="btn btn-primary">Process Batch</button>
+                </div>
+            </section>
+
+            <!-- ALERTS SECTION -->
+            <section id="alerts-section" class="content-section hidden">
+                <h2>System Alerts & Notifications</h2>
+                <div class="alerts-list">
+                    <p class="no-alerts">No active alerts. System operating normally.</p>
+                </div>
+            </section>
+
+            <!-- SETTINGS SECTION -->
+            <section id="settings-section" class="content-section hidden">
+                <h2>System Settings & Preferences</h2>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>🔔 Notifications</h3>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="sound-alerts" checked />
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span>Sound alerts for critical conditions</span>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="email-alerts" />
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span>Email notifications</span>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="push-alerts" checked />
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span>Browser push notifications</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>📊 Dashboard</h3>
+                        <div class="setting-item">
+                            <label>Update Interval</label>
+                            <select id="update-interval">
+                                <option value="1000">1 second</option>
+                                <option value="2000" selected>2 seconds</option>
+                                <option value="5000">5 seconds</option>
+                                <option value="10000">10 seconds</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Chart History (points)</label>
+                            <select id="chart-history">
+                                <option value="10">10</option>
+                                <option value="20" selected>20</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>🎨 Appearance</h3>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <select id="theme-select">
+                                <option value="dark" selected>Dark</option>
+                                <option value="light">Light</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="animations" checked />
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span>Enable animations</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>🔧 Maintenance</h3>
+                        <div class="setting-item">
+                            <button id="clear-history-btn" class="btn btn-secondary">Clear Prediction History</button>
+                        </div>
+                        <div class="setting-item">
+                            <button id="reset-settings-btn" class="btn btn-warning">Reset to Defaults</button>
+                        </div>
+                        <div class="setting-item">
+                            <button id="export-settings-btn" class="btn btn-primary">Export Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HISTORY SECTION -->
+            <section id="history-section" class="content-section hidden">
+                <h2>Prediction History</h2>
+                <div class="table-container">
+                    <table id="history-table" class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Water Quality</th>
+                                <th>Fish Health</th>
+                                <th>Plant Growth</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            <tr>
+                                <td colspan="5" class="text-center">No predictions yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Last 100 Readings Log</h3>
+                <div class="table-container">
+                    <table id="log-table" class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Temp</th>
+                                <th>pH</th>
+                                <th>O₂</th>
+                                <th>NH₃</th>
+                                <th>NO₃</th>
+                                <th>Suggestion</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-tbody">
+                            <tr>
+                                <td colspan="7" class="text-center">No log entries yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
